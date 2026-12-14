@@ -5,54 +5,54 @@
  "tagline": "Upload a night recording. Find out which owl or nightjar is calling.",
  "species": {
   "Spotted Owlet": {
-   "hindi": "",
-   "note": "",
+   "hindi": "उल्लू",
+   "note": "Small grayish-brown owl spotted with white, with a pale facial disc and hind collar. Round head with forward-looking yellow eyes. Utters loud, sharp shrieks like \"shiir-shiir-shiir.\"",
    "color": "#F59E0B",
    "xc": "Athene-brama"
   },
   "Jungle Owlet": {
-   "hindi": "",
-   "note": "",
+   "hindi": "जंगली चोघड़",
+   "note": "Looks like a Spotted Owlet, but finely barred all over. Dark brown above, barred with pale rufous and buff, with yellow eyes and rufous-barred wings. Its call is like a barbet's: loud trills and bursts of \"kraooo-kraooo-kah-ow.\"",
    "color": "#10B981",
    "xc": "Glaucidium-radiatum"
   },
   "Indian Scops Owl": {
-   "hindi": "",
-   "note": "",
+   "hindi": "घुबड",
+   "note": "Grayish-brown or warm rufous-brown upperparts mottled with whitish and black. Buff-white chin and throat, barred and stippled with black. Its call sounds like a loud, heavy frog croak or an amphibian's bark.",
    "color": "#8B5CF6",
    "xc": "Otus-bakkamoena"
   },
   "Indian Eagle-Owl": {
-   "hindi": "",
-   "note": "",
+   "hindi": "घुग्घू",
+   "note": "Large, fierce-looking brownish-gray owl with pronounced ear-tufts, orange eyes and fully feathered legs. Buff underparts, heavily streaked with black on the breast. Upperparts mottled dark brown and grayish-buff. Its medium-pitched hoot is a sonorous \"woo-hoo.\"",
    "color": "#EF4444",
    "xc": "Bubo-bengalensis"
   },
   "Brown Fish Owl": {
-   "hindi": "",
-   "note": "",
+   "hindi": "अमराई का उल्लू",
+   "note": "Large, flat-headed owl with horizontal ear-tufts. Warm buff-brown upperparts heavily streaked with dark brown. Buff underparts with fine dark brown streaks and thin pale-rufous cross-barring. Deep, echoing hoots and a variety of higher-pitched shrieks.",
    "color": "#A16207",
    "xc": "Ketupa-zeylonensis"
   },
   "Mottled Wood Owl": {
-   "hindi": "",
-   "note": "",
+   "hindi": "चित्र वन-उल्लू",
+   "note": "Medium-sized owl with a white facial disc with fine, concentric black barring, dark eyes and no ear-tufts. Upperparts mottled with white, black and rufous. White half-collar on the upper breast. Gives single, low hoots, and an odd tremolo in the breeding season.",
    "color": "#3B82F6",
    "xc": "Strix-ocellata"
   },
   "Indian Nightjar": {
-   "hindi": "",
-   "note": "",
+   "hindi": "छप्पा",
+   "note": "Dark grayish-brown upperparts streaked with black, with prominent buff spots on the wing coverts. White patch on the side of the throat and a prominent supercilium. Very distinctive song: an accelerating, high-pitched knocking that glides down in pitch.",
    "color": "#EC4899",
    "xc": "Caprimulgus-asiaticus"
   },
   "Jungle Nightjar": {
-   "hindi": "",
-   "note": "",
+   "hindi": "चिप्पक",
+   "note": "Heavily patterned gray upperparts with buff-white or grayish-white spots on the wing coverts. Males have white spots on the four outer pairs of tail feathers, which females lack. The song is a repeated, bouncing \"kup-poo, kup-poo…\", like a laser gun.",
    "color": "#14B8A6",
    "xc": "Caprimulgus-indicus"
   }
  },
- "about": "WRITE YOUR OWN ABOUT TEXT HERE: why you built this (for example, the Sardarpur survey), and what you found.",
- "github": "https://github.com/AbhyudaySinghParihar"
+ "about": "### Why I built NocturnAI\nI have been birding for over 11 years, have recorded over 630 species in the Indian subcontinent, and have taken part in 7 wildlife surveys. NocturnAI started with an epiphany at the 2nd Sardarpur Bird Survey in 2024. Sardarpur Wildlife Sanctuary in Central India is famous for the elusive Lesser Florican, and it is one of the last places where you can still hope to see one. But the survey lasted only one day, and it was not held at night at all. I was disappointed. Night bird surveys are as important as day surveys, and owls and nightjars are my favorite birds!\n\nNight birding has one big problem. You mostly hear nocturnal birds and rarely see them, apart from a glimpse of one in flight. So I built an app that turns this into an advantage.\n\n### What it does\nUpload a recording, or record straight from your microphone. NocturnAI listens to the first two minutes and tells you which of 8 owls and nightjars of Central India is most likely calling, how sure it is, and when in the recording the bird called. If the call is not clear enough, it says \"Not sure\" rather than guessing. You can play back the exact 3-second clip it relied on, see the sound as a spectrogram, and check a whole night's recordings at once in Night survey mode.\n\n### What surprised me\nBirdNET, an app many birders use, can hide birds based on where you are. It checks a range map, and if a species looks unlikely at your location and time of year, it removes that species from the results. I tested this on 361 recordings with a known location. In recordings from India, the filter removed the bird that was actually calling 43% of the time. In recordings from Sri Lanka, Thailand, Nepal and China, it never did. Mottled Wood Owl, Jungle Nightjar and Indian Scops Owl were hidden most often, probably because the range maps have fewer bird records from India to learn from. That is why NocturnAI shows the location check but never uses it to hide a bird.",
+ "github": "https://github.com/AbhyudaySinghParihar/nocturnai"
 }
