@@ -16,6 +16,9 @@ SPECIES, SCI = CFG["species"], CFG["scientific"]
 PIECE_T, LOC_T, NOT_SURE = CFG["piece_threshold"], CFG["location_threshold"], CFG.get("not_sure", 0.6)
 INFO = TXT["species"]
 COLOR = {s: INFO[s]["color"] for s in SPECIES}
+SAMPLES = json.load(open("samples/samples.json", encoding="utf-8")) if os.path.exists("samples/samples.json") else []
+FEEDBACK = TXT.get("feedback_url", "")
+def credit(x): return f"Xeno-canto XC{x['xc']} by {x['recordist']} ({x['country']}), licence: {x['licence']}"
 def hindi(s): return INFO[s].get("hindi", "")
 def full_name(s): return f"{s} ({hindi(s)})" if hindi(s) else s
 SR, CHUNK, BATCH, MAX_SECONDS = 48000, 3 * 48000, 20, 120
@@ -186,23 +189,39 @@ with tab1:
     with left:
         up = st.file_uploader("Upload a recording (the first 2 minutes are analyzed)", type=AUDIO_TYPES)
         rec = st.audio_input("…or record with your microphone")
+        sample = None
+        if SAMPLES:
+            choice = st.selectbox("…or try a sample recording", ["(none)"] + [x["species"] for x in SAMPLES])
+            if choice != "(none)":
+                sample = next(x for x in SAMPLES if x["species"] == choice)
+                st.audio(sample["file"])
+                st.caption("Sample: " + credit(sample) + ". Samples were part of the training data, so try your own recordings for a real test.")
         with st.expander("📍 Optional: where and when was it recorded?"):
             lat = st.number_input("Latitude (e.g. 22.72 for Indore)", value=None, min_value=-90.0, max_value=90.0, format="%.4f")
             lon = st.number_input("Longitude (e.g. 75.86 for Indore)", value=None, min_value=-180.0, max_value=180.0, format="%.4f")
             month = st.selectbox("Month", [None] + list(range(1, 13)),
                                  format_func=lambda m: "Any month" if m is None else str(m))
         go = st.button("Identify the bird", type="primary", use_container_width=True)
-    source = up if up is not None else rec
+    if up is not None:
+        source = up.getvalue()
+    elif rec is not None:
+        source = rec.getvalue()
+    elif sample is not None:
+        source = open(sample["file"], "rb").read()
+    else:
+        source = None
     if go and source is None:
         left.warning("Please upload or record a sound first.")
     if go and source is not None:
         with st.spinner("Listening…"):
-            r = analyze(source.getvalue())
+            r = analyze(source)
         with right:
             st.markdown(result_card(r), unsafe_allow_html=True)
             clip, start = best_clip(r)
             st.caption(f"🔊 The piece it relied on most ({start}–{start+3} s):")
             st.audio(clip, sample_rate=SR)
+            if FEEDBACK:
+                st.link_button("💬 Was it right? Tell me (1 minute)", FEEDBACK, use_container_width=True)
         st.pyplot(timeline(r)); st.pyplot(spectrogram(r["y"]))
         if lat is not None and lon is not None:
             st.markdown(location_note(r, lat, lon, month), unsafe_allow_html=True)
@@ -259,5 +278,10 @@ with tab4:
         "### Credits\nRecordings: Xeno-canto and its recordists (mostly CC BY-NC-SA). "
         "Sound features: BirdNET (Cornell Lab of Ornithology and Chemnitz University of Technology, CC BY-NC-SA 4.0).\n\n"
         "")
+    if FEEDBACK:
+        st.markdown(f"**Tried it?** [Tell me if it was right]({FEEDBACK}). Every answer helps me find where it fails.")
+    if SAMPLES:
+        st.markdown("**Sample recordings:** " + " · ".join(f"{x['species']}: {credit(x)}" for x in SAMPLES))
+    st.markdown("NocturnAI does not save your recordings or your location.")
     st.markdown(f"Built by Abhyuday Singh Parihar · <a href='{TXT['github']}' target='_blank'>Code on GitHub</a>",
                 unsafe_allow_html=True)
