@@ -4,7 +4,7 @@
 
 NocturnAI identifies **8 owls and nightjars of Central India** from a night recording: Spotted Owlet, Jungle Owlet, Indian Scops Owl, Indian Eagle-Owl, Brown Fish Owl, Mottled Wood Owl, Indian Nightjar and Jungle Nightjar.
 
-Upload or record a sound and it shows the top 3 species with confidence, a timeline of when each bird called, the 3-second clip it relied on most, a spectrogram, and (optionally) a location check. A **Night survey** mode analyzes many recordings at once and exports a CSV.
+Upload or record a sound (or try one of 5 sample calls) and it shows the top 3 species with confidence, a timeline of when each bird called, the 3-second clip it relied on most, a spectrogram, and (optionally) a location check. A **Night survey** mode analyzes many recordings at once and exports a CSV.
 
 ## How it works
 1. **Data:** 370 recordings from [Xeno-canto](https://xeno-canto.org) (up to 60 per species, quality A–C).
@@ -36,6 +36,7 @@ BirdNET removes species its range model considers unlikely at a place and week (
 | `content.json` | Names, Hindi names, field notes and About text |
 | `config.json` | Model settings |
 | `night_bird_classifier.joblib` | The trained classifier |
+| `samples/` | 5 sample calls (21 s excerpts from Xeno-canto, CC BY-NC-SA, credited in `samples.json` and in the app) |
 | `requirements.txt`, `packages.txt` | Python and system packages for Streamlit Cloud |
 | `Night_Bird_Detector.ipynb` | The Colab notebook: data download, BirdNET features, training and testing |
 
