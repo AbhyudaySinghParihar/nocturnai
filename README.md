@@ -1,6 +1,6 @@
 # 🦉 NocturnAI: Birds of the Shadows
 
-**Live app:** _link coming after deployment_
+**Live app:** https://nocturnai.streamlit.app
 
 NocturnAI identifies **8 owls and nightjars of Central India** from a night recording: Spotted Owlet, Jungle Owlet, Indian Scops Owl, Indian Eagle-Owl, Brown Fish Owl, Mottled Wood Owl, Indian Nightjar and Jungle Nightjar.
 
@@ -37,6 +37,7 @@ BirdNET removes species its range model considers unlikely at a place and week (
 | `config.json` | Model settings |
 | `night_bird_classifier.joblib` | The trained classifier |
 | `requirements.txt`, `packages.txt` | Python and system packages for Streamlit Cloud |
+| `Night_Bird_Detector.ipynb` | The Colab notebook: data download, BirdNET features, training and testing |
 
 Run locally: `pip install -r requirements.txt` then `streamlit run streamlit_app.py`.
 
