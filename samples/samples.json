@@ -1,0 +1,42 @@
+[
+ {
+  "species": "Spotted Owlet",
+  "file": "samples/Spotted_Owlet_XC433064.mp3",
+  "xc": 433064,
+  "recordist": "Vivek Puliyeri",
+  "country": "India",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "species": "Jungle Owlet",
+  "file": "samples/Jungle_Owlet_XC1106338.mp3",
+  "xc": 1106338,
+  "recordist": "Dr S S Suresh",
+  "country": "India",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "species": "Indian Scops Owl",
+  "file": "samples/Indian_Scops_Owl_XC658243.mp3",
+  "xc": 658243,
+  "recordist": "Janani",
+  "country": "India",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "species": "Mottled Wood Owl",
+  "file": "samples/Mottled_Wood_Owl_XC253410.mp3",
+  "xc": 253410,
+  "recordist": "Benj Smelt (BCN)",
+  "country": "Nepal",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+ },
+ {
+  "species": "Indian Nightjar",
+  "file": "samples/Indian_Nightjar_XC124830.mp3",
+  "xc": 124830,
+  "recordist": "vir joshi",
+  "country": "India",
+  "licence": "https://creativecommons.org/licenses/by-nc-sa/3.0/"
+ }
+]
