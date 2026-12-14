@@ -194,7 +194,8 @@ with tab1:
             choice = st.selectbox("…or try a sample recording", ["(none)"] + [x["species"] for x in SAMPLES])
             if choice != "(none)":
                 sample = next(x for x in SAMPLES if x["species"] == choice)
-                st.audio(sample["file"])
+                ys, srs = librosa.load(sample["file"], sr=None, mono=True)
+                st.audio(ys / max(1e-9, float(np.abs(ys).max())) * 0.9, sample_rate=srs)   # louder copy, for listening only
                 st.caption("Sample: " + credit(sample) + ". Samples were part of the training data, so try your own recordings for a real test.")
         with st.expander("📍 Optional: where and when was it recorded?"):
             lat = st.number_input("Latitude (e.g. 22.72 for Indore)", value=None, min_value=-90.0, max_value=90.0, format="%.4f")
@@ -219,7 +220,7 @@ with tab1:
             st.markdown(result_card(r), unsafe_allow_html=True)
             clip, start = best_clip(r)
             st.caption(f"🔊 The piece it relied on most ({start}–{start+3} s):")
-            st.audio(clip, sample_rate=SR)
+            st.audio(clip / max(1e-9, float(np.abs(clip).max())) * 0.9, sample_rate=SR)   # louder copy, for listening only
             if FEEDBACK:
                 st.link_button("💬 Was it right? Tell me (1 minute)", FEEDBACK, use_container_width=True)
         st.pyplot(timeline(r)); st.pyplot(spectrogram(r["y"]))
