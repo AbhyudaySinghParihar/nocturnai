@@ -96,7 +96,7 @@ def result_card(r):
                  f"<div class='bar-track'><div class='bar-fill' style='width:{r['p'][i]*100:.0f}%;background:{COLOR[sp]}'></div></div>"
                  f"<span class='bar-val'>{r['p'][i]:.0%}</span></div>")
     note = INFO[s].get("note", "")
-    note_html = f"<div class='field-note'>📝 <b>My field note:</b> {html.escape(note)}</div>" if note else ""
+    note_html = f"<div class='field-note'>📝 <b>Field notes:</b> {html.escape(note)}</div>" if note else ""
     other = (f"<div class='other'>ℹ️ BirdNET's strongest match in the whole recording is <b>{html.escape(r['other'])}</b>, "
              f"which this detector does not cover.</div>") if r["other"] else ""
     return (f"<div class='card' style='border-left:8px solid {COLOR[s]}'>"
@@ -258,4 +258,6 @@ with tab4:
         "(0% in Sri Lanka, Thailand, Nepal and China). NocturnAI shows the location check but never uses it.\n\n"
         "### Credits\nRecordings: Xeno-canto and its recordists (mostly CC BY-NC-SA). "
         "Sound features: BirdNET (Cornell Lab of Ornithology and Chemnitz University of Technology, CC BY-NC-SA 4.0).\n\n"
-        f"Built by Abhyuday Singh Parihar · [GitHub]({TXT['github']})")
+        "")
+    st.markdown(f"Built by Abhyuday Singh Parihar · <a href='{TXT['github']}' target='_blank'>Code on GitHub</a>",
+                unsafe_allow_html=True)
