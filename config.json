@@ -1,0 +1,26 @@
+{
+ "species": [
+  "Brown Fish Owl",
+  "Indian Eagle-Owl",
+  "Indian Nightjar",
+  "Indian Scops Owl",
+  "Jungle Nightjar",
+  "Jungle Owlet",
+  "Mottled Wood Owl",
+  "Spotted Owlet"
+ ],
+ "scientific": {
+  "Spotted Owlet": "Athene brama",
+  "Jungle Owlet": "Glaucidium radiatum",
+  "Indian Scops Owl": "Otus bakkamoena",
+  "Indian Eagle-Owl": "Bubo bengalensis",
+  "Brown Fish Owl": "Ketupa zeylonensis",
+  "Mottled Wood Owl": "Strix ocellata",
+  "Indian Nightjar": "Caprimulgus asiaticus",
+  "Jungle Nightjar": "Caprimulgus indicus"
+ },
+ "C": 1.0,
+ "piece_threshold": 0.1,
+ "location_threshold": 0.03,
+ "not_sure": 0.6
+}

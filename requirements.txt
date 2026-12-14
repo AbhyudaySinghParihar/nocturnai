@@ -1,0 +1,10 @@
+streamlit
+birdnetlib
+ai-edge-litert
+librosa
+soundfile
+scikit-learn==1.6.1
+numpy==2.4.6
+joblib
+pandas
+matplotlib

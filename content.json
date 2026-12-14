@@ -1,0 +1,58 @@
+{
+ "site_title": "NocturnAI",
+ "subtitle": "Birds of the Shadows",
+ "site_title_hindi": "रात के पक्षी",
+ "tagline": "Upload a night recording. Find out which owl or nightjar is calling.",
+ "species": {
+  "Spotted Owlet": {
+   "hindi": "",
+   "note": "",
+   "color": "#F59E0B",
+   "xc": "Athene-brama"
+  },
+  "Jungle Owlet": {
+   "hindi": "",
+   "note": "",
+   "color": "#10B981",
+   "xc": "Glaucidium-radiatum"
+  },
+  "Indian Scops Owl": {
+   "hindi": "",
+   "note": "",
+   "color": "#8B5CF6",
+   "xc": "Otus-bakkamoena"
+  },
+  "Indian Eagle-Owl": {
+   "hindi": "",
+   "note": "",
+   "color": "#EF4444",
+   "xc": "Bubo-bengalensis"
+  },
+  "Brown Fish Owl": {
+   "hindi": "",
+   "note": "",
+   "color": "#A16207",
+   "xc": "Ketupa-zeylonensis"
+  },
+  "Mottled Wood Owl": {
+   "hindi": "",
+   "note": "",
+   "color": "#3B82F6",
+   "xc": "Strix-ocellata"
+  },
+  "Indian Nightjar": {
+   "hindi": "",
+   "note": "",
+   "color": "#EC4899",
+   "xc": "Caprimulgus-asiaticus"
+  },
+  "Jungle Nightjar": {
+   "hindi": "",
+   "note": "",
+   "color": "#14B8A6",
+   "xc": "Caprimulgus-indicus"
+  }
+ },
+ "about": "WRITE YOUR OWN ABOUT TEXT HERE: why you built this (for example, the Sardarpur survey), and what you found.",
+ "github": "https://github.com/AbhyudaySinghParihar"
+}
