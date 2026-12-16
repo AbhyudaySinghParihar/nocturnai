@@ -28,17 +28,24 @@ SR, CHUNK, BATCH, MAX_SECONDS = 48000, 3 * 48000, 20, 120
 def load_models():
     models = os.path.dirname(importlib.util.find_spec("birdnetlib").origin) + "/models/analyzer/"
     # plain TFLite (no XNNPACK delegate): the feature layer stays readable and memory stays ~400 MB
-    net = Interpreter(model_path=models + "BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite", num_threads=os.cpu_count(),
+    # read the model into memory ourselves (more reliable than letting LiteRT open the file)
+    path = models + "BirdNET_GLOBAL_6K_V2.4_Model_FP32.tflite"
+    if not os.path.exists(path) or os.path.getsize(path) != 51726412:
+        st.error("The BirdNET model did not install correctly on the server. Please try again in a few minutes.")
+        st.stop()
+    model_bytes = open(path, "rb").read()
+    net = Interpreter(model_content=model_bytes, num_threads=os.cpu_count(),
                       experimental_op_resolver_type=OpResolverType.BUILTIN_WITHOUT_DEFAULT_DELEGATES)
     i, o = net.get_input_details()[0]["index"], net.get_output_details()[0]["index"]
     net.resize_tensor_input(i, [BATCH, CHUNK]); net.allocate_tensors()
     net.set_tensor(i, np.zeros((BATCH, CHUNK), dtype="float32")); net.invoke()   # warm-up
-    geo = Interpreter(model_path=models + "BirdNET_GLOBAL_6K_V2.4_MData_Model_V2_FP16.tflite")
+    geo_bytes = open(models + "BirdNET_GLOBAL_6K_V2.4_MData_Model_V2_FP16.tflite", "rb").read()
+    geo = Interpreter(model_content=geo_bytes)
     geo.allocate_tensors()
     labels = [l.strip() for l in open(models + "BirdNET_GLOBAL_6K_V2.4_Labels.txt")]
     idx = [next(k for k, l in enumerate(labels) if l.startswith(SCI[s] + "_")) for s in SPECIES]
     clf = joblib.load("night_bird_classifier.joblib")
-    return dict(net=net, IN=i, OUT=o, geo=geo, labels=labels, idx=idx, clf=clf,
+    return dict(keep=(model_bytes, geo_bytes), net=net, IN=i, OUT=o, geo=geo, labels=labels, idx=idx, clf=clf,
                 G_IN=geo.get_input_details()[0]["index"], G_OUT=geo.get_output_details()[0]["index"])
 
 M = load_models()
