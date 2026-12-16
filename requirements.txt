@@ -1,10 +1,10 @@
-streamlit
-birdnetlib
-ai-edge-litert
-librosa
-soundfile
+streamlit==1.68.0
+birdnetlib==0.18.1
+ai-edge-litert==2.4.1
+librosa==1.0.1
+soundfile==0.14.0
 scikit-learn==1.6.1
 numpy==2.4.6
 joblib
 pandas
-matplotlib
+matplotlib==3.11.2
